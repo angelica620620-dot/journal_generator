@@ -1,21 +1,38 @@
-
 from reportlab.pdfgen import canvas
-from reportlab.lib.pagesizes import A5
+from reportlab.lib.units import mm
+from pathlib import Path
 
-# Define page dimensions
-page_width, page_height = A5
-
-# Create PDF document
-c = canvas.Canvas(
-    "output/test.pdf",
-    pagesize=(page_width, page_height)
+from core.geometry import (
+    PAGE_WIDTH,
+    PAGE_HEIGHT,
+    MARGIN_LEFT,
+    MARGIN_BOTTOM,
+    CONTENT_WIDTH,
+    CONTENT_HEIGHT
 )
 
-# Draw text
-c.drawString(30, page_height - 30, "Journal Prototype")
+from core.drawing import draw_grid
 
-# Finalize page
+
+# Create output directory
+Path("output").mkdir(exist_ok=True)
+
+# Create PDF
+c = canvas.Canvas(
+    "output/test.pdf",
+    pagesize=(PAGE_WIDTH, PAGE_HEIGHT)
+)
+
+# Draw grid
+draw_grid(
+    c,
+    x=MARGIN_LEFT,
+    y=MARGIN_BOTTOM,
+    width=CONTENT_WIDTH,
+    height=CONTENT_HEIGHT,
+    spacing=3.7 * mm
+)
+
+# Finalize document
 c.showPage()
-
-# Save PDF
 c.save()
