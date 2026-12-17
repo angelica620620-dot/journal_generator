@@ -30,7 +30,7 @@ draw_grid(
     y=MARGIN_BOTTOM,
     width=CONTENT_WIDTH,
     height=CONTENT_HEIGHT,
-    spacing=3.7 * mm
+    spacing=5.5 * mm
 )
 
 # Finalize document
