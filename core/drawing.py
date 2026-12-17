@@ -10,8 +10,8 @@ def draw_grid(c, x, y, width, height, spacing,
     c.setLineWidth(line_width)
 
     # Number of grid intervals
-    nx = int(width / spacing)
-    ny = int(height / spacing)
+    nx = int(width / spacing + 1e-9)
+    ny = int(height / spacing + 1e-9)
 
     # Vertical lines
     for i in range(nx + 1):
