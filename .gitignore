@@ -1,0 +1,18 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated documents
+output/
+
+# macOS system files
+.DS_Store
+
+# Local VS Code settings
+.vscode/
+
+# Private notebook configurations
+configs/private/
